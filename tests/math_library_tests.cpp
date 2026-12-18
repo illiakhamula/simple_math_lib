@@ -77,3 +77,16 @@ TEST_F(MathLibTestFixture, GreatestCommonDivider)
 {
     EXPECT_EQ(MathLib::GCD(10, 6), 2);
 }
+TEST_F(MathLibTestFixture, ThirdAngleValid)
+{
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(60.0, 60.0), 60.0));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(90.0, 30.0), 60.0));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(45.5, 44.5), 90.0));
+}
+
+TEST_F(MathLibTestFixture, ThirdAngleInvalid)
+{
+    EXPECT_THROW(MathLib::thirdAngle(100.0, 90.0), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(0.0, 60.0), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(-10.0, 50.0), std::invalid_argument);
+}

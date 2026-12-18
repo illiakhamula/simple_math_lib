@@ -42,5 +42,13 @@ namespace MathLib
 		if (b == 0) return a;
 		return GCD(b, a % b);
 	}
+double thirdAngle(double a, double b)
+    {
+        if (a <= 0 || b <= 0 || a + b >= 180.0)
+        {
+            throw std::invalid_argument("Angles must be positive and their sum must be less than 180 degrees.");
+        }
+        return 180.0 - (a + b);
+    }
 }
 
