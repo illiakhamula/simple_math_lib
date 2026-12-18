@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 #include <fstream>
 #include "math_lib.h"
+#include <vector>
 
 class MathLibTestFixture : public ::testing::Test
 {
@@ -76,4 +77,21 @@ TEST_F(MathLibTestFixture, IsPrimeTest)
 TEST_F(MathLibTestFixture, GreatestCommonDivider)
 {
     EXPECT_EQ(MathLib::GCD(10, 6), 2);
+}
+
+
+TEST(MathLibTest, PrimesInRangeStandard) {
+    std::vector<int> expected = {2, 3, 5, 7, 11, 13, 17, 19};
+    EXPECT_EQ(get_primes_in_range(1, 20), expected);
+}
+
+TEST(MathLibTest, PrimesInRangeSubrange) {
+    std::vector<int> expected = {11, 13, 17, 19};
+    EXPECT_EQ(get_primes_in_range(10, 20), expected);
+}
+
+TEST(MathLibTest, PrimesInRangeEmpty) {
+    std::vector<int> expected = {};
+    EXPECT_EQ(get_primes_in_range(0, 1), expected);
+    EXPECT_EQ(get_primes_in_range(-10, -1), expected);
 }

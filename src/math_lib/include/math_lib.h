@@ -2,6 +2,10 @@
 
 #include <stdexcept>
 
+#include <vector>
+
+std::vector<int> get_primes_in_range(int start, int end);
+
 namespace MathLib
 {	
     // Function for addition
